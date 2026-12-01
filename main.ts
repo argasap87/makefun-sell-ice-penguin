@@ -33,6 +33,10 @@ function main(): void {
     );
     process.exit(1);
   }
+  if (LINE !== LINE.trim()) {
+    console.error("entry fails the gate: leading or trailing whitespace");
+    process.exit(1);
+  }
   if (LINE.includes("\n") || LINE.includes("\r")) {
     console.error("entry fails the gate: must be a single line");
     process.exit(1);
